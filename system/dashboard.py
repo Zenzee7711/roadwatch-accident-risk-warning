@@ -358,7 +358,7 @@ if __name__ == "__main__":
     parser.add_argument("--port", type=int, default=5000)
     parser.add_argument("--no-browser", action="store_true")
     parser.add_argument("--model", default=rs.ML_MODEL, choices=list(rs.ML_MODELS),
-                        help="ML model selected at start: smote (default) or random_over")
+                        help="ML model selected at start: random_over (default) or smote")
     args = parser.parse_args()
     rs.ML_MODEL = args.model                      # the page's "ML model" list starts on this one
 

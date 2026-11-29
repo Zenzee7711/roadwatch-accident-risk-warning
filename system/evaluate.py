@@ -757,8 +757,8 @@ def print_report(summary):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--new-sample", action="store_true", help="draw a new review sample from the newest runs")
-    parser.add_argument("--model", default=DEFAULT_MODEL, choices=list(MODEL_NAMES),
-                        help="evaluate the runs of this ML model: smote (default) or random_over")
+    parser.add_argument("--model", default="random_over", choices=list(MODEL_NAMES),
+                        help="evaluate the runs of this ML model: random_over (default) or smote")
     args = parser.parse_args()
     if args.new_sample or not sample_file(args.model).exists():
         rows = make_sample(args.model)

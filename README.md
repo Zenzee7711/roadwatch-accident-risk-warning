@@ -90,7 +90,7 @@ Double-click **`run_dashboard.bat`**. The browser opens `http://localhost:5000`.
 | Task | Command (inside `system/`) |
 |---|---|
 | Process every clip | `run_all_clips.bat` |
-| Use the other ML model | add `--model random_over` |
+| Use the SMOTE model instead | add `--model smote` (the default is Random Oversampling) |
 | Process one moment only | `yolo_env\Scripts\python.exe risk_system.py --clip <name> --from 07:41:30 --to 07:42:30` |
 | Recompute the evaluation | `yolo_env\Scripts\python.exe evaluate.py` |
 

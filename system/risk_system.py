@@ -54,10 +54,10 @@ BASE_DIR = Path(__file__).resolve().parent
 YOLO_MODEL_PATH = BASE_DIR / "yolo11m.pt"
 # ML models: one folder per model, each with best_pipeline.pkl + label_encoder.pkl (same 10 inputs, same 5 classes)
 ML_MODELS = {
-    "smote":       {"name": "LightGBM + SMOTE",                "folder": BASE_DIR / "models" / "smote",       "run_tag": ""},
     "random_over": {"name": "LightGBM + Random Oversampling",  "folder": BASE_DIR / "models" / "random_over", "run_tag": "_ro"},
+    "smote":       {"name": "LightGBM + SMOTE",                "folder": BASE_DIR / "models" / "smote",       "run_tag": ""},
 }
-ML_MODEL = "smote"           # default model. Other model: --model random_over (or the dashboard's "ML model" list)
+ML_MODEL = "random_over"     # default model. Other model: --model smote (or the dashboard's "ML model" list)
 ZONES_DIR = BASE_DIR / "zones"
 RUNS_DIR = BASE_DIR / "runs"
 
@@ -1325,7 +1325,7 @@ def run_clip(clip_key, live=None, stop_flag=None, realtime=False, max_seconds=No
     max_seconds : stop at this time in the video (seconds)
     start_s     : DEBUG - start at this time in the video (seconds) instead of the beginning.
                   Such a run is "partial": it is not used by the evaluation.
-    ml_model    : "smote" (default, ML_MODEL) or "random_over"
+    ml_model    : "random_over" (default, ML_MODEL) or "smote"
     """
     ml_model = ml_model or ML_MODEL
     yolo_model, ml_pipe, label_encoder = load_models(ml_model)
@@ -1869,7 +1869,7 @@ if __name__ == "__main__":
     parser.add_argument("--imgsz", type=int, default=YOLO_IMGSZ)
     parser.add_argument("--frame-step", type=int, default=1, help="process every Nth frame (testing only)")
     parser.add_argument("--model", default=ML_MODEL, choices=list(ML_MODELS),
-                        help="ML model: smote (default) or random_over")
+                        help="ML model: random_over (default) or smote")
     args = parser.parse_args()
     print("ML model:", ML_MODELS[args.model]["name"])
 

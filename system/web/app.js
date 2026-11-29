@@ -71,7 +71,7 @@ function showPage(page) {
 
 // ---------------- ML model (SMOTE / Random Oversampling) ----------------
 // One choice for the whole dashboard: new runs, Review sample, Evaluation and the report all use it.
-let MODEL = "smote";
+let MODEL = "random_over";
 let MODEL_NAMES = {};
 async function loadModels() {
   const r = await (await fetch("/api/models")).json();

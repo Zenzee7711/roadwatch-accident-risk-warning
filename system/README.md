@@ -12,10 +12,10 @@ simple checks that confirm the ML output.
 |---|---|
 | Dashboard (normal use) | double-click `run_dashboard.bat` → browser opens `http://localhost:5000` → pick a clip → **Start** |
 | Dashboard, start a clip directly | `run_dashboard.bat --clip guardhouse` |
-| Dashboard with the Random Oversampling model selected | `run_dashboard.bat --model random_over` (or the "ML model" list in the page) |
-| All clips, no dashboard (for evaluation) | `run_all_clips.bat` (other model: `run_all_clips.bat --model random_over`) |
-| Only the long CCTV clips (Progress 3 evaluation) | `run_long_clips.bat` |
-| The same long clips with the Random Oversampling ML model | `run_long_clips_random_over.bat` |
+| Dashboard with the SMOTE model selected | `run_dashboard.bat --model smote` (or the "ML model" list in the page) |
+| All clips, no dashboard (for evaluation) | `run_all_clips.bat` (other model: `run_all_clips.bat --model smote`) |
+| Only the long CCTV clips, Random Oversampling model | `run_long_clips_random_over.bat` |
+| The same long clips with the SMOTE model | `run_long_clips.bat` |
 | Evaluation table only | `yolo_env\Scripts\python.exe evaluate.py` |
 | Unit tests of the logic | `run_tests.bat` |
 | Fix / redraw zones | `yolo_env\Scripts\python.exe draw_zones.py --clip guardhouse --time 30` |
@@ -26,17 +26,17 @@ Clip names: `guardhouse`, `uturn`, `landao`, `bridge` (one file each in `zones/`
 ## Two ML models (SMOTE and Random Oversampling)
 
 ```
-models/smote/         LightGBM + SMOTE                (default)
-models/random_over/   LightGBM + Random Oversampling  (trained in `ml-training/lightgbm-random-oversampling`)
+models/smote/         LightGBM + SMOTE
+models/random_over/   LightGBM + Random Oversampling  (default; trained in `ml-training/lightgbm-random-oversampling`)
 ```
 Both have the same 10 inputs and 5 classes, and use the same thresholds (fair comparison).
 
-- Choose: `python risk_system.py --clip landao --model random_over`, or the **ML model** list in the dashboard
-  (one choice for new runs, Review sample, Evaluation and the report). Default: `ML_MODEL = "smote"` in `risk_system.py`.
+- Choose: `python risk_system.py --clip landao --model smote`, or the **ML model** list in the dashboard
+  (one choice for new runs, Review sample, Evaluation and the report). Default: `ML_MODEL = "random_over"` in `risk_system.py`.
 - Runs: Random Oversampling runs are `runs/<clip>_ro_<date>_<time>`; every `summary.json` has `ml_model`
   (old runs without it = SMOTE).
-- Evaluation: `python evaluate.py --model random_over [--new-sample]` → `evaluation_random_over/`.
-  It only uses that model's runs; the SMOTE results in `evaluation/` are not touched.
+- Evaluation: `python evaluate.py [--new-sample]` → `evaluation_random_over/`; `python evaluate.py --model smote` → `evaluation/`.
+  Each only uses its own model's runs.
 - Reviews re-used: detection and tracking do not depend on the ML model, so a Random Oversampling event at the
   same moment as a reviewed SMOTE event (same clip, class and track IDs, start within 1 s) gets that verdict,
   with the note "copied from SMOTE review". Only the other events need checking. Your own marks are never changed.
