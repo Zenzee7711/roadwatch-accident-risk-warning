@@ -1,0 +1,167 @@
+{
+  "clip_name": "Guardhouse-ANPR-03 (all 3 lanes open)",
+  "video": "videos/mfu_guardhouse2.mp4",
+  "start_time": "2026-08-26 07:37:36",
+  "time_source": "on-screen camera clock",
+  "province": "Chiang Rai",
+  "weather": "Clear",
+  "road_type": "Straight",
+  "road_zones": [
+    {
+      "name": "Side road junction (turning area)",
+      "turning_area": true,
+      "direction": null,
+      "polygon": [
+        [
+          0.6312,
+          0.2122
+        ],
+        [
+          0.7206,
+          0.2189
+        ],
+        [
+          0.9919,
+          0.3378
+        ],
+        [
+          1.0,
+          0.47
+        ],
+        [
+          1.0,
+          0.605
+        ],
+        [
+          0.8237,
+          0.5911
+        ],
+        [
+          0.77,
+          0.625
+        ],
+        [
+          0.735,
+          0.665
+        ],
+        [
+          0.5325,
+          0.6611
+        ]
+      ]
+    },
+    {
+      "name": "Main road, 3 lanes (between the median kerb and the right kerb, below the detection line)",
+      "turning_area": false,
+      "direction": [
+        [
+          0.52,
+          0.15
+        ],
+        [
+          0.42,
+          0.45
+        ]
+      ],
+      "polygon": [
+        [
+          0.0031,
+          0.5622
+        ],
+        [
+          0.5106,
+          0.0667
+        ],
+        [
+          0.71,
+          0.09
+        ],
+        [
+          0.7175,
+          0.2011
+        ],
+        [
+          0.9969,
+          0.3311
+        ],
+        [
+          0.9962,
+          0.6033
+        ],
+        [
+          0.8237,
+          0.5944
+        ],
+        [
+          0.735,
+          0.665
+        ],
+        [
+          0.725,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ]
+    }
+  ],
+  "safe_zones": [
+    {
+      "name": "Median grass (left)",
+      "polygon": [
+        [
+          0.0,
+          0.363
+        ],
+        [
+          0.4481,
+          0.0511
+        ],
+        [
+          0.5075,
+          0.0633
+        ],
+        [
+          0.0006,
+          0.5611
+        ]
+      ]
+    },
+    {
+      "name": "Grass corner (bottom right)",
+      "polygon": [
+        [
+          0.7431,
+          0.6722
+        ],
+        [
+          0.78,
+          0.635
+        ],
+        [
+          0.8256,
+          0.6056
+        ],
+        [
+          1.0,
+          0.615
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          0.745,
+          1.0
+        ],
+        [
+          0.7312,
+          0.9411
+        ]
+      ]
+    }
+  ],
+  "note": "Coned-off area is neither road nor green: motorbikes ride through it to the side road, people there are not counted."
+}

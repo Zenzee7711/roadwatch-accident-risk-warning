@@ -1,0 +1,31 @@
+,importance
+num__hour_cos,1787
+num__hour_sin,1542
+num__total_heavy_vehicles,1229
+num__total_light_vehicles,1162
+num__motorcycle_count,922
+cat__province_clean_Bangkok,582
+num__has_pedestrian,556
+cat__road_type_group_Straight,532
+cat__province_clean_Samut Prakan,359
+num__is_weekend,351
+cat__province_clean_Chonburi,335
+cat__road_type_group_Other,334
+cat__road_type_group_Curve,268
+cat__road_type_group_Intersection_Junction,243
+cat__province_clean_Pathum Thani,233
+cat__province_clean_Phetchaburi,203
+cat__province_clean_Chiang Mai,198
+cat__province_clean_Loei,189
+cat__province_clean_Ayutthaya,189
+cat__province_clean_Nonthaburi,188
+cat__province_clean_Kanchanaburi,178
+cat__province_clean_Suphan Buri,173
+cat__weather_group_Clear,164
+cat__province_clean_Unknown,159
+cat__province_clean_Phrae,156
+cat__province_clean_Uttaradit,154
+cat__province_clean_Chanthaburi,151
+cat__province_clean_Nakhon Ratchasima,150
+cat__province_clean_Roi Et,147
+cat__province_clean_Phayao,146

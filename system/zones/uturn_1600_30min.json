@@ -1,0 +1,7 @@
+{
+  "clip_name": "U-Turn RO-01 \u00b7 16:00 (30 min)",
+  "video": "videos/uturn_R0-01_001_2026-08-26-16-00-02_2026-08-26-16-30-06.mp4",
+  "zones_from": "uturn",
+  "start_time": "from_filename",
+  "long_video": true
+}

@@ -1,0 +1,23 @@
+{
+  "best_model": {
+    "model": "LightGBM",
+    "sampler": "random_over"
+  },
+  "numeric_cols": [
+    "hour_sin",
+    "hour_cos",
+    "is_weekend",
+    "motorcycle_count",
+    "total_light_vehicles",
+    "total_heavy_vehicles",
+    "has_pedestrian"
+  ],
+  "categorical_cols": [
+    "province_clean",
+    "weather_group",
+    "road_type_group"
+  ],
+  "target_col": "accident_type",
+  "validation_size": 0.2,
+  "random_state": 42
+}

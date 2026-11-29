@@ -1,0 +1,22 @@
+{
+  "train_shape": [
+    111939,
+    13
+  ],
+  "test_shape": [
+    27985,
+    13
+  ],
+  "train_weather_counts": {
+    "Clear": 96817,
+    "Rain": 14109,
+    "Unknown": 1013
+  },
+  "train_road_type_counts": {
+    "Straight": 82510,
+    "Curve": 16080,
+    "Other": 9528,
+    "Intersection_Junction": 2655,
+    "Access_Road": 1166
+  }
+}

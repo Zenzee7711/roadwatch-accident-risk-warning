@@ -1,0 +1,6 @@
+,Head-on,Pedestrian,Rear-end,Run-off-road,Side-impact/Intersection
+Head-on,123,4,931,27,3
+Pedestrian,1,227,6,27,0
+Rear-end,100,4,6856,412,13
+Run-off-road,23,4,677,12607,1
+Side-impact/Intersection,2,4,257,66,13

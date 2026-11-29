@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RoadWatch — CV + ML Monitoring</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<aside class="sidebar">
+  <div class="brand">
+    <div class="brand-icon">↗</div>
+    <div>
+      <div class="brand-name">RoadWatch</div>
+      <div class="brand-sub">CV + ML MONITORING</div>
+    </div>
+  </div>
+  <div class="nav-label">WORKSPACE</div>
+  <nav>
+    <a class="nav-item active" data-page="overview"><span class="ico">▦</span>Overview</a>
+    <a class="nav-item" data-page="events"><span class="ico">▤</span>Event review <span class="nav-badge" id="navEventCount">0</span></a>
+    <a class="nav-item" data-page="inputs"><span class="ico">≡</span>Model inputs</a>
+    <a class="nav-item" data-page="camera"><span class="ico">◉</span>Camera details</a>
+    <a class="nav-item" data-page="sample"><span class="ico">◎</span>Review sample <span class="nav-badge" id="navSampleCount">—</span></a>
+    <a class="nav-item" data-page="evaluation"><span class="ico">✓</span>Evaluation</a>
+  </nav>
+  <div class="sidebar-foot">
+    <div class="foot-status"><span class="dot" id="footDot"></span><span id="footStatus">Idle</span></div>
+    <div class="foot-sub">MFU · Senior project 2026</div>
+    <div class="foot-user"><div class="avatar">OP</div><div><div>Officer workspace</div><div class="foot-sub" id="footDevice">—</div></div></div>
+  </div>
+</aside>
+
+<main>
+  <header class="topbar">
+    <div class="crumbs">Workspace <span>/</span> <span id="crumbPage">Traffic monitoring</span></div>
+    <div class="top-right">
+      <span class="model-chip" id="modelChip" title="ML model selected for new runs, Review sample, Evaluation and the report">Model —</span>
+      <button class="btn ghost sm" id="btnPresent" title="Hide the technical cards for a cleaner view">Presentation mode</button>
+      <span class="chip" id="topChip">IDLE</span><span id="topClock" class="muted">—</span>
+    </div>
+  </header>
+
+  <!-- ===================== OVERVIEW ===================== -->
+  <section class="page" id="page-overview">
+    <div class="page-head">
+      <div>
+        <div class="eyebrow">ROAD SAFETY INTELLIGENCE</div>
+        <h1>Traffic overview</h1>
+        <p class="muted">ML risk type every second from the live counts · CV checks confirm events.</p>
+      </div>
+      <div class="head-actions">
+        <button class="btn ghost" id="btnZones">Show zones</button>
+        <button class="btn primary" id="btnCapture">+ Capture for review</button>
+      </div>
+    </div>
+
+    <div class="banner" id="banner">Select a clip and press <b>Start</b>. The clip is processed live (YOLO11m + ByteTrack → counts → ML).</div>
+
+    <div class="grid">
+      <div class="col-main">
+        <div class="led" id="led">
+          <div class="led-head"><span>VIRTUAL LED · ROAD USER ADVISORY <span class="info" tabindex="0" data-tip="What road users would see on the roadside sign. It only shows registered events (camera check + ML agree); otherwise DRIVE CAREFULLY.">i</span></span><span class="led-dot" id="ledDot"></span></div>
+          <div class="led-text" id="ledText">DRIVE CAREFULLY</div>
+          <div class="led-sub" id="ledSub">No qualifying risk</div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title"><span class="dot" id="videoDot"></span>Recorded CCTV <span class="tag" id="videoTag">IDLE</span> <span class="info" tabindex="0" data-tip="The recorded MFU CCTV clip, processed live: YOLO11m finds road users, ByteTrack follows them (ID, direction, speed).">i</span></div>
+            <div class="muted small" id="videoState">Not running</div>
+          </div>
+          <div class="video-wrap">
+            <img id="video" alt="">
+            <div class="video-empty" id="videoEmpty">
+              <div class="empty-start">
+                <div class="es-title">No clip running</div>
+                <div class="es-text">Choose a model and a clip below, or a demo moment, then press Start.</div>
+                <button class="btn primary" id="btnStartBig">▶ Start</button>
+              </div>
+            </div>
+          </div>
+          <div class="progress"><div id="progressBar"></div></div>
+          <div class="video-foot">
+            <div>
+              <div class="mini-label">CURRENT CLIP</div>
+              <div class="clip-controls">
+                <select id="modelSelect" class="model-select" title="ML model used for this run"></select>
+                <select id="clipSelect"></select>
+                <select id="demoSelect" title="Short moments that show several risk classes (fills in clip, model and times)"><option value="">Demo moments…</option></select>
+                <input id="startAt" class="start-at" placeholder="from (optional) 07:41:30"
+                       title="Start in the middle: camera clock HH:MM:SS, video time MM:SS or seconds. Such runs are not used in the evaluation.">
+                <input id="endAt" class="start-at" placeholder="to (optional) 07:42:30"
+                       title="Stop here automatically: camera clock HH:MM:SS, video time MM:SS or seconds.">
+                <button class="btn primary sm" id="btnStart">Start</button>
+                <button class="btn ghost sm" id="btnStop">Stop</button>
+              </div>
+              <div class="time-hint" id="timeHint"></div>
+            </div>
+            <div class="right">
+              <div class="mono big" id="videoTime">00:00 / 00:00</div>
+              <div class="mini-label" id="videoClock">CAMERA CLOCK —</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><div class="card-title">CV checks (confirm the ML output) <span class="info" tabindex="0" data-tip="One simple camera check per risk class, from the tracks and road zones. A check must hold for 1 s before it can confirm the ML model.">i</span></div><span class="tag">BYTETRACK IDS + DIRECTION</span></div>
+          <div class="pad cv-grid" id="cvList"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title">Registered events <span class="tag" id="eventTag">0</span> <span class="info" tabindex="0" data-tip="A warning is registered only when the camera check and the ML model agree on the same risk class. Each one is saved with a snapshot and a short video clip.">i</span></div>
+            <div class="muted small">CV check held ≥ <span class="setCv">1</span> s and ML support ≥ <span class="setEv">0.55</span></div>
+          </div>
+          <table class="table" id="eventTableLive">
+            <thead><tr><th>#</th><th>Time</th><th>Risk class</th><th>Participants</th><th>ML</th><th>CV evidence</th><th>LED at that time</th><th>Snapshot</th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <div class="empty" id="eventEmptyLive">No events registered in this run yet.</div>
+        </div>
+      </div>
+
+      <div class="col-side">
+        <div class="card assess-card">
+          <div class="card-head"><div class="card-title">Current assessment <span class="info" tabindex="0" data-tip="What the ML model thinks right now, averaged over the last 5 seconds. This is a tendency only, not a warning: warnings need the camera check too.">i</span></div><span class="tag" id="assessTag">WAITING FOR TRAFFIC</span></div>
+          <div class="pad">
+            <div class="mini-label">ML TENDENCY · AVERAGE OF THE LAST 5 SECONDS (NOT A WARNING)</div>
+            <div class="tendency"><span id="tendency">No risk type yet</span><span class="pill" id="stablePill">STILL CHANGING</span></div>
+            <div class="prob-list" id="probList"></div>
+            <div class="hazard" id="hazardBox">
+              <div class="hazard-title" id="hazardTitle">No confirmed hazard</div>
+              <div class="muted small" id="hazardText">A model tendency is not a confirmed traffic conflict.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><div class="card-title">Detected now <span class="info" tabindex="0" data-tip="Road users inside the road zones right now. Only these are counted for the ML model; parked cars, riders, passengers and people on the sidewalk are not.">i</span></div><span class="tag">ON ROAD = SENT TO ML</span></div>
+          <div class="pad">
+            <div class="count-grid">
+              <div class="count c-moto"><div class="n" id="cMoto">0</div><div>Motorcycles</div></div>
+              <div class="count c-light"><div class="n" id="cLight">0</div><div>Light vehicles</div></div>
+              <div class="count c-heavy"><div class="n" id="cHeavy">0</div><div>Heavy vehicles</div></div>
+              <div class="count c-ped"><div class="n" id="cPed">0</div><div>Pedestrians on road</div></div>
+            </div>
+            <div class="sub-counts">
+              <div><span id="cParked">0</span> parked</div>
+              <div><span id="cStopped">0</span> stopped on road</div>
+              <div><span id="cOff">0</span> off road</div>
+              <div><span id="cPedSafe">0</span> ped. sidewalk / safe area</div>
+              <div><span id="cRiders">0</span> riders / passengers (not ped.)</div>
+              <div><span id="cTurn">0</span> in turning area</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card tech">
+          <div class="card-head"><div class="card-title">Constructed ML row <span class="info" tabindex="0" data-tip="The exact 10 features sent to the ML model every second, and its raw output for that row.">i</span></div><span class="tag" id="rowTag">—</span></div>
+          <div class="pad">
+            <div class="row-meta"><span id="rowModel">LightGBM + SMOTE</span><span id="rowMeta">10 features</span></div>
+            <table class="kv" id="rowTable"></table>
+            <div class="muted small" id="rowNote">Rows are built every 1 s from the max counts of the last 2 s.</div>
+          </div>
+        </div>
+
+        <div class="status-card tech">
+          <span class="dot ok" id="sysDot"></span>
+          <div><div id="sysTitle">System idle</div><div class="muted small" id="sysText">—</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== EVENT REVIEW ===================== -->
+  <section class="page hidden" id="page-events">
+    <div class="page-head">
+      <div>
+        <div class="eyebrow">EVENT REVIEW</div>
+        <h1>Registered events</h1>
+        <p class="muted">Check every registered event: open it (snapshot + video at that moment) and mark whether you <b>Agree</b> or <b>Disagree</b> that it is a real risky situation of that class, or <b>Unsure</b>. Saved in <span class="mono">runs/&lt;run&gt;/review.csv</span>.</p>
+      </div>
+      <div class="head-actions"><select id="runSelect"></select></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><div class="card-title" id="runTitle">Run</div><div class="muted small" id="runInfo"></div></div>
+      <div class="summary-strip" id="runStrip"></div>
+      <div class="filter-bar">
+        <select id="fClass" title="Show one risk class"><option value="">All risk classes</option></select>
+        <select id="fVerdict" title="Show events by review state">
+          <option value="">All events</option><option value="todo">Not checked yet</option>
+          <option value="correct">Agree</option><option value="wrong">Disagree</option><option value="unsure">Unsure</option>
+        </select>
+        <button class="btn primary sm" id="btnNextUnchecked">Next unchecked</button>
+        <span class="muted small" id="filterInfo"></span>
+        <span class="muted small kbd-hint">In the event window: <span class="kbd">1</span> Agree · <span class="kbd">2</span> Disagree · <span class="kbd">3</span> Unsure · <span class="kbd">←</span> <span class="kbd">→</span> previous / next · <span class="kbd">Esc</span> close</span>
+      </div>
+      <table class="table" id="eventTableRun">
+        <thead><tr><th>#</th><th>Start</th><th>Camera clock</th><th>Risk class</th><th>Duration</th><th>Participants</th><th>ML prob.</th><th>CV evidence</th><th>LED at that time</th><th>Snapshot</th><th>Review</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <div class="empty" id="eventEmptyRun">No events in this run.</div>
+    </div>
+    <!-- DEBUG (temporary): Run-off-road + Head-on CV episodes, shown only when the run saved them -->
+    <div class="card debug-card tech hidden" id="debugRunoffCard">
+      <div class="card-head"><div class="card-title">DEBUG · Run-off-road + Head-on CV episodes <span class="tag" id="debugRunoffTag">0</span></div>
+        <div class="muted small">CV check held ≥ 1 s · also the ones the ML model did not confirm · not part of the evaluation</div></div>
+      <table class="table" id="debugRunoffTable">
+        <thead><tr><th>#</th><th>Class</th><th>Start</th><th>Camera clock</th><th>Vehicle</th><th>CV evidence</th><th>ML max (that class)</th><th>ML row</th><th>Result</th><th>Snapshot</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ===================== REVIEW SAMPLE ===================== -->
+  <section class="page hidden" id="page-sample">
+    <div class="page-head">
+      <div>
+        <div class="eyebrow">EVALUATION · REVIEW SAMPLE</div>
+        <h1>Check a random sample of events</h1>
+        <p class="muted">No time to check every event? The computer drew a fixed random sample: up to <b id="samplePerClass">15</b> events per risk class from the newest run of every clip, spread over the clips like the events are. Not hand-picked, so the precision is fair. Press <b>Start checking</b>, watch the clip, then press <span class="kbd">1</span> Agree · <span class="kbd">2</span> Disagree · <span class="kbd">3</span> Unsure — the next event opens by itself.</p>
+      </div>
+      <div class="head-actions">
+        <select class="model-select" title="ML model: the sample is drawn from this model's runs"></select>
+        <button class="btn primary" id="btnSampleNext">Start checking</button>
+        <a class="btn ghost report-link" href="/report" target="_blank">Open report</a>
+        <button class="btn ghost" id="btnSampleNew">Draw new sample</button>
+      </div>
+    </div>
+    <div class="banner warn hidden" id="sampleModelWarn"></div>
+    <div class="banner err hidden" id="sampleBanner">The newest runs changed (new zones or settings?) and this sample is from older runs. Press <b>Draw new sample</b>.</div>
+    <div class="card">
+      <div class="card-head"><div class="card-title">Sample <span class="tag" id="sampleTag">0</span></div><div class="muted small">verdicts are saved in each run's review.csv (same as Event review)</div></div>
+      <div class="summary-strip" id="sampleStrip"></div>
+      <table class="table" id="sampleTable">
+        <thead><tr><th>#</th><th>Risk class</th><th>Camera / clip</th><th>Start</th><th>Camera clock</th><th>Participants</th><th>ML prob.</th><th>CV evidence</th><th>Snapshot</th><th>Review</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <div class="empty hidden" id="sampleEmpty">No events in the newest runs yet. Run the clips first.</div>
+    </div>
+  </section>
+
+  <!-- ===================== MODEL INPUTS ===================== -->
+  <section class="page hidden" id="page-inputs">
+    <div class="page-head">
+      <div>
+        <div class="eyebrow">MODEL INPUTS</div>
+        <h1>ML rows sent every second</h1>
+        <p class="muted">Counts = road users inside the road zones (most seen at the same time during that second). Context comes from the clip's zone file.</p>
+      </div>
+    </div>
+    <div class="grid two">
+      <div class="card">
+        <div class="card-head"><div class="card-title">How the output is made stable</div></div>
+        <ol class="rules" id="ruleList"></ol>
+      </div>
+      <div class="card">
+        <div class="card-head"><div class="card-title">Row being built now</div><span class="tag">CURRENT SECOND</span></div>
+        <div class="pad"><table class="kv" id="windowTable"></table></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><div class="card-title">Latest rows</div><div class="muted small">newest first · also saved to runs/&lt;run&gt;/rows.csv</div></div>
+      <div class="scroll">
+        <table class="table dense" id="rowsTable">
+          <thead><tr><th>Video s</th><th>Clock</th><th>Sent</th><th>Road type</th><th>Moto</th><th>Light</th><th>Heavy</th><th>Ped</th>
+            <th>Head-on</th><th>Ped.</th><th>Rear</th><th>Run-off</th><th>Side</th><th>Raw top</th><th>Smoothed top</th><th>Stable</th><th>LED</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CAMERA DETAILS ===================== -->
+  <section class="page hidden" id="page-camera">
+    <div class="page-head">
+      <div>
+        <div class="eyebrow">CAMERA DETAILS</div>
+        <h1 id="camTitle">Camera &amp; recording</h1>
+        <p class="muted">Zones are hidden on the video but always used in the background. Use “Show zones” to check them.</p>
+      </div>
+      <div class="head-actions"><button class="btn ghost" id="btnZones2">Show zones</button></div>
+    </div>
+    <div class="grid two">
+      <div class="card"><div class="card-head"><div class="card-title">Recording & context</div><span class="tag">LOCAL FILE</span></div><div class="pad"><div class="info-grid" id="camInfo"></div></div></div>
+      <div class="card"><div class="card-head"><div class="card-title">Zones (from our hand-drawn road geometry)</div></div><div class="pad" id="zoneInfo"></div></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><div class="card-title">Zone preview</div><div class="muted small">red = road lane + traffic direction · orange = turning area · green = safe area</div></div>
+      <img id="zonePreview" class="zone-preview" alt="">
+    </div>
+  </section>
+
+  <!-- ===================== EVALUATION ===================== -->
+  <section class="page hidden" id="page-evaluation">
+    <div class="page-head">
+      <div>
+        <div class="eyebrow">FULL SYSTEM EVALUATION</div>
+        <h1>Evaluation across clips</h1>
+        <p class="muted">Each clip uses its <b>newest whole-clip run</b> (= current zones and settings). Check events on the <b>Review sample</b> page (or all of them on Event review).</p>
+      </div>
+      <div class="head-actions"><select class="model-select" title="ML model: evaluate the runs of this model"></select><button class="btn primary" id="btnEval">Recompute</button><a class="btn ghost report-link" href="/report" target="_blank">Open presentation report</a><a class="btn ghost report-pdf" href="/report?print=1" target="_blank" title="Opens the report and the print window: choose “Save as PDF”">Save report as PDF</a></div>
+    </div>
+    <div class="eval-meta" id="evalMeta"></div>
+    <div class="banner warn hidden" id="evalModelWarn"></div>
+    <div class="metric-cards" id="evalCards"></div>
+    <div class="card">
+      <div class="card-head"><div class="card-title">By clip</div></div>
+      <div class="scroll"><table class="table dense" id="evalClipTable"><thead><tr>
+        <th>Clip</th><th>Minutes</th><th>FPS</th><th>Old-rule LED changes/min</th><th>New LED changes/min</th><th>Flicker reduction</th>
+        <th>CV episodes</th><th>Events</th><th>Reviewed</th><th>Agree</th><th>Disagree</th><th>Unsure</th><th>Precision</th></tr></thead><tbody></tbody></table></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><div class="card-title">By risk class (all clips)</div></div>
+      <table class="table dense" id="evalClassTable"><thead><tr>
+        <th>Risk class</th><th>CV episodes</th><th>Events</th><th>Checked</th><th>Agree</th><th>Disagree</th><th>Unsure</th><th>Precision</th><th>95 % range</th></tr></thead><tbody></tbody></table>
+    </div>
+    <div class="card">
+      <div class="card-head"><div class="card-title">What the metrics mean</div></div>
+      <ul class="rules">
+        <li><b>Precision</b> — when the system registers an event, how often the reviewer agreed that it was a real risky situation of that class. Agree ÷ (agree + disagree); “unsure” is not counted.</li>
+        <li><b>Overall precision</b> — when every event is checked, this is simply agree ÷ (agree + disagree) over all events, and the range shows “exact”. When only a sample is checked, each risk class is weighted by its number of events, and the <b>95 % range</b> shows how sure the estimate is (more checked events = narrower).</li>
+        <li><b>Classes confirmed</b> — risk classes with at least one event the reviewer agreed with. One clip cannot show every class, so the 5 classes are covered by different clips.</li>
+        <li><b>Flicker reduction</b> — same ML rows, two LED rules: last semester's (show the raw ML class whenever ≥ 55 %) vs the new system. 1 − new changes ÷ old changes.</li>
+        <li><b>CV episodes</b> — times a CV check found evidence for ≥ 1 s. Only the episodes the ML model also supported became events.</li>
+        <li><b>FPS</b> — processing speed on our GPU. The CCTV videos are 15–24 FPS, so processing FPS above the video FPS = faster than real time (see the presentation report: × real time).</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<div class="modal hidden" id="modal"><div class="modal-box"><button class="modal-close" id="modalClose">×</button><div id="modalBody"></div></div></div>
+<div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+<div class="tip hidden" id="tip" role="tooltip"></div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

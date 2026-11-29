@@ -1,0 +1,7 @@
+{
+  "clip_name": "Guardhouse-ANPR-03 \u00b7 11:30 (26 min)",
+  "video": "videos/guardhouse-68-003_20260826112959_20260826115601 .mp4",
+  "zones_from": "guardhouse",
+  "start_time": "from_filename",
+  "long_video": true
+}

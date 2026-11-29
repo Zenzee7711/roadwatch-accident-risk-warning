@@ -1,0 +1,14 @@
+[
+  {"label": "LanDao 07:58 · Rear-end, Pedestrian, Run-off-road", "model": "smote",
+   "clip": "landao_0730_30min", "from": "07:58:50", "to": "08:00:06"},
+  {"label": "Guardhouse 07:50 · Side-impact, Pedestrian, Rear-end", "model": "smote",
+   "clip": "guardhouse2_0730_1h", "from": "07:50:05", "to": "07:52:25"},
+  {"label": "U-Turn 16:05 · Side-impact, Rear-end", "model": "smote",
+   "clip": "uturn_1600_30min", "from": "16:05:00", "to": "16:06:05"},
+  {"label": "LanDao 07:52 · Rear-end, Pedestrian, Run-off-road", "model": "random_over",
+   "clip": "landao_0730_30min", "from": "07:52:00", "to": "07:54:10"},
+  {"label": "Guardhouse 07:49 · Side-impact, Pedestrian", "model": "random_over",
+   "clip": "guardhouse2_0730_1h", "from": "07:49:30", "to": "07:50:45"},
+  {"label": "U-Turn 16:05 · Side-impact", "model": "random_over",
+   "clip": "uturn_1600_30min", "from": "16:05:05", "to": "16:06:15"}
+]

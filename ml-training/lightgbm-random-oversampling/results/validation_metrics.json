@@ -1,0 +1,9 @@
+{
+  "model": "LightGBM",
+  "sampler": "random_over",
+  "val_accuracy": 0.7827,
+  "val_macro_f1": 0.6018,
+  "val_weighted_f1": 0.8182,
+  "val_macro_recall": 0.7582,
+  "val_macro_precision": 0.5886
+}

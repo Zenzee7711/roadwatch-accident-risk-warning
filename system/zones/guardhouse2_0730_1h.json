@@ -1,0 +1,7 @@
+{
+  "clip_name": "Guardhouse-ANPR-03 \u00b7 07:30 (3 lanes open, 1 h)",
+  "video": "videos/guardhouse-68-003_20260826073033_20260826083035(three_lane).mp4",
+  "zones_from": "guardhouse2",
+  "start_time": "from_filename",
+  "long_video": true
+}

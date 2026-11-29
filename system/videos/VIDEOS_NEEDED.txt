@@ -1,0 +1,13 @@
+Put the CCTV clips in this folder, with exactly these file names ("video" in zones\*.json):
+zones\bridge.json:  "video": "videos/mfu_corssing_bridge.MOV",
+zones\guardhouse.json:  "video": "videos/mfu_guardhouse.mp4",
+zones\guardhouse2.json:  "video": "videos/mfu_guardhouse2.mp4",
+zones\guardhouse2_0730_1h.json:  "video": "videos/guardhouse-68-003_20260826073033_20260826083035(three_lane).mp4",
+zones\guardhouse_1130_long.json:  "video": "videos/guardhouse-68-003_20260826112959_20260826115601 .mp4",
+zones\landao.json:  "video": "videos/landao_junction.mp4",
+zones\landao_0730_30min.json:  "video": "videos/landao_03_001_2026-08-26-07-30-06_2026-08-26-08-00-10.mp4",
+zones\landao_1600_30min.json:  "video": "videos/landao_03_001_2026-08-26-16-00-04_2026-08-26-16-30-07.mp4",
+zones\uturn.json:  "video": "videos/mfu_uturn.mp4",
+zones\uturn_0730_30min.json:  "video": "videos/uturn_R0-01_001_2026-08-26-07-30-01_2026-08-26-08-00-02.mp4",
+zones\uturn_1130_30min.json:  "video": "videos/uturn_R0-01_001_2026-08-26-11-30-06_2026-08-26-12-00-09.mp4",
+zones\uturn_1600_30min.json:  "video": "videos/uturn_R0-01_001_2026-08-26-16-00-02_2026-08-26-16-30-06.mp4",

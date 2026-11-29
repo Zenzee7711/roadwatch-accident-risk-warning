@@ -1,0 +1,11 @@
+                          precision    recall  f1-score   support
+
+                 Head-On       0.35      0.31      0.33      1088
+              Pedestrian       0.90      0.87      0.89       261
+                Rear-End       0.81      0.87      0.84      7385
+            Run-Off-Road       0.96      0.95      0.95     13312
+Side-Impact/Intersection       0.31      0.16      0.21       342
+
+                accuracy                           0.88     22388
+               macro avg       0.67      0.63      0.64     22388
+            weighted avg       0.87      0.88      0.87     22388
